@@ -1,1 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
+@use 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Josefin+Sans:wght@100;700&family=Plus+Jakarta+Sans:wght@200;400;600&display=swap');
+
+body {
+    --color-bg: #0e0c09;
+    --color-accent: #c9a84c;
+    --color-text: #e8dfc8;
+
+    display: block;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
