@@ -1,10 +1,11 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, HostListener, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, NgOptimizedImage],
+  imports: [ReactiveFormsModule, NgOptimizedImage, MatIconModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -14,6 +15,8 @@ export class App {
   // State Signals
   isScrolled = signal<boolean>(false);
   activeSection = signal<string>('home');
+  showCat = signal<boolean>(false);
+  activeProjectId = signal<number | undefined>(undefined);
   isMobileMenuOpen = signal<boolean>(false);
   formStatus = signal<'idle' | 'submitting' | 'success'>('idle');
 
@@ -104,9 +107,9 @@ export class App {
 
   // Signal Form Setup
   contactForm = this.fb.nonNullable.group({
-    name: ['', Validators.required],
-    email: ['', [Validators.required, Validators.email]],
-    message: ['', Validators.required],
+    name: ['', [Validators.required, Validators.maxLength(50)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(50)]],
+    message: ['', [Validators.required, Validators.maxLength(300)]],
   });
 
   // Handle Global Scroll for Header styling & simple Spy Logic
@@ -151,14 +154,12 @@ export class App {
 
   onSubmit() {
     if (this.contactForm.invalid) {
-      // Mark all as touched to show native validation styles if we added them
       this.contactForm.markAllAsTouched();
       return;
     }
 
     this.formStatus.set('submitting');
 
-    // Simulate network request
     setTimeout(() => {
       this.formStatus.set('success');
       this.contactForm.reset();

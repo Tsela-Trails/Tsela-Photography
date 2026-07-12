@@ -66,6 +66,7 @@
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
     gap: 1.5rem;
+    grid-auto-rows: 250px;
 }
 
 @media (min-width: 768px) {

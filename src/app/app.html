@@ -4,9 +4,9 @@
     <!-- Logo -->
     <a
       href="#home"
-      class="font-vibes text-3xl text-[#c9a84c] tracking-wider cursor-pointer decoration-transparent"
+      class="tracking-wider cursor-pointer decoration-transparent"
     >
-      Aura
+      <img src="logo.svg" style="width: 70px; height: auto;">
     </a>
 
     <!-- Desktop Menu -->
@@ -55,7 +55,7 @@
   <section
     id="home"
     section-spy
-    class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+    class="relative min-h-screen flex md:items-center justify-center overflow-hidden pt-20"
   >
     <!-- Background Image -->
     <div class="absolute inset-0 z-0">
@@ -71,8 +71,10 @@
       ></div>
     </div>
 
-    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 flex flex-col items-left text-left">
-      <div class="mb-4">
+    <div
+      class="relative z-10 w-full max-w-7xl mx-auto px-6 flex flex-col items-left text-left pt-20 md:pt-0"
+    >
+      <div>
         <span
           class="border-t border-t-[#c9a84c] border-solid inline-block"
           style="width: 50px; height: 5px"
@@ -82,12 +84,14 @@
         </span>
       </div>
 
-      <h1 class="flex flex-col items-left justify-center relative">
-        <span class="font-vibes font-[200] text-[clamp(4rem,9vw,8rem)] text-[#e8dfc8]">
+      <h1 class="flex flex-col items-left">
+        <span class="font-vibes font-[200] leading-normal text-[clamp(3rem,9vw,8rem)] text-[#e8dfc8]">
           Where Form
         </span>
+      </h1>
+      <h1 class="flex flex-col items-left">
         <span
-          class="font-vibes text-[#c9a84c] text-[clamp(4rem,9vw,8rem)] -mt-2 md:-mt-6 drop-shadow-2xl lg:mt-[-50px]"
+          class="font-vibes text-[#c9a84c] leading-normal text-[clamp(3rem,9vw,8rem)] -mt-2 md:-mt-6 drop-shadow-2xl lg:mt-[-50px]"
         >
           Meets Meaning
         </span>
@@ -96,8 +100,9 @@
       <p
         class="font-jakarta font-[200] mt-12 max-w-md text-[#e8dfc8]/70 text-sm md:text-base leading-relaxed"
       >
-        Documenting moments, memories and meaning. Portraits | solo | couple | family | group | formals | graduation | creative | experimental
-        | event | celebration. For those who seek images with intention.
+        Documenting moments, memories and meaning. Portraits | solo | couple | family | group |
+        formals | graduation | creative | experimental | event | celebration. For those who seek
+        images with intention.
       </p>
 
       <div class="mt-12 flex flex-col sm:flex-row gap-6 items-center">
@@ -125,8 +130,8 @@
     <div
       class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce z-10"
     >
-      <span class="font-josefin text-[8px] text-[#c9a84c]/70 mb-2">SCROLL</span>
-      <div class="w-[0.5px] h-12 bg-gradient-to-b from-[#c9a84c] to-transparent"></div>
+      <span class="font-josefin text-[8px] text-[#c9a84c]/70 mb-2 hidden md:inline">SCROLL</span>
+      <div class="w-[0.5px] h-12 bg-gradient-to-b from-[#c9a84c] to-transparent hidden md:block"></div>
     </div>
   </section>
 
@@ -141,17 +146,24 @@
               ngSrc="cat.jpg"
               fill
               alt="Portrait"
-              class="object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
+              priority
+              class="object-cover filter grayscale hover:grayscale-0 transition-all duration-700 cursor-pointer"
+              [class.grayscale-0]="showCat()"
+              (contextmenu)="$event.preventDefault()"
+              (touchstart)="showCat.set(true)"
+              (touchend)="showCat.set(false)"
             />
           </div>
         </div>
         <!-- Floating Stat -->
-        <!-- <div
-          class="absolute -bottom-10 -right-4 md:-right-10 bg-[#0e0c09] border-[0.5px] border-[#c9a84c]/30 p-6 md:p-8 backdrop-blur-md shadow-2xl"
+        <div
+          class="absolute -bottom-[-20px] -right-[-20px] bg-[#0e0c09] border-[0.5px] border-[#c9a84c]/30 p-2 backdrop-blur-md shadow-2xl"
         >
-          <div class="font-josefin text-[10px] text-[#e8dfc8]/50 mb-1">Awards Won</div>
-          <div class="font-vibes text-5xl md:text-6xl text-[#c9a84c]">47</div>
-        </div> -->
+          <div class="font-josefin text-[10px] text-[#e8dfc8]/50 mb-1">
+            <mat-icon>touch_app</mat-icon>
+          </div>
+          <!-- <div class="font-vibes text-5xl md:text-6xl text-[#c9a84c]">47</div> -->
+        </div>
       </div>
 
       <!-- Right: Narrative -->
@@ -163,10 +175,11 @@
           Stories told through the lens.
         </h3>
         <p class="font-jakarta font-[200] text-[#e8dfc8]/70 leading-relaxed mb-12">
-          Based in Pretoria / Johannesburg (available globally), Karla Strydom has dedicated her creativity to capturing moments 
-          where life feels intentional. Her work has stretched from solo shoots to travel photography. 
-          With every frame, she looks for the story beneath the surface, not just the image itself. 
-          The goal is not to take the photo, but to find what makes that moment worth keeping. 
+          Based in Pretoria / Johannesburg (available globally), Karla Strydom has dedicated her
+          creativity to capturing moments where life feels intentional. Her work has stretched from
+          solo shoots to travel photography. With every frame, she looks for the story beneath the
+          surface, not just the image itself. The goal is not to take the photo, but to find what
+          makes that moment worth keeping.
         </p>
 
         <!-- Key Stats -->
@@ -188,24 +201,27 @@
   <section id="works" section-spy class="relative py-32 px-6 bg-[#0a0806]">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-20">
-        <h2 class="font-josefin text-sm text-[#c9a84c] mb-4">
-          Selected Works</h2>
+        <h2 class="font-josefin text-sm text-[#c9a84c] mb-4">Selected Works</h2>
         <div class="font-vibes text-5xl md:text-6xl text-[#e8dfc8]">Portfolio</div>
       </div>
-
       <div class="masonry-grid">
         @for (project of projects; track project.id) {
           <div
             class="group relative overflow-hidden bg-black/50 cursor-pointer"
             [class.masonry-item-tall]="project.tall"
+            (touchstart)="activeProjectId.set(project.id)"
+                (touchend)="activeProjectId.set(undefined)"
           >
             <!-- Image -->
-            <div class="absolute inset-0 ">
+            <div class="absolute inset-0">
               <img
                 fill
-                [ngSrc]="project.image"
+                class="object-cover opacity-60 group-hover:opacity-40 group-hover:scale-110 transition-all duration-1000 ease-out"
+                [class.opacity-40]="activeProjectId() === project.id"
+                [class.scale-110]="activeProjectId() === project.id"
                 [alt]="project.title"
-                class="object-cover opacity-60 grayscale-0 hover:grayscale group-hover:opacity-40 group-hover:scale-110 transition-all duration-1000 ease-out"
+                [ngSrc]="project.image"
+                (contextmenu)="$event.preventDefault()"
               />
             </div>
 
@@ -216,22 +232,30 @@
               <!-- Corner Brackets (Animated) -->
               <div
                 class="absolute top-4 left-4 w-8 h-8 border-t-[0.5px] border-l-[0.5px] border-[#c9a84c] scale-0 group-hover:scale-100 transition-transform duration-700 ease-out origin-top-left delay-100"
+                [class.scale-110]="activeProjectId() === project.id"
               ></div>
               <div
                 class="absolute top-4 right-4 w-8 h-8 border-t-[0.5px] border-r-[0.5px] border-[#c9a84c] scale-0 group-hover:scale-100 transition-transform duration-700 ease-out origin-top-right delay-100"
+                [class.scale-110]="activeProjectId() === project.id"
               ></div>
               <div
                 class="absolute bottom-4 left-4 w-8 h-8 border-b-[0.5px] border-l-[0.5px] border-[#c9a84c] scale-0 group-hover:scale-100 transition-transform duration-700 ease-out origin-bottom-left delay-100"
+                [class.scale-110]="activeProjectId() === project.id"
               ></div>
               <div
                 class="absolute bottom-4 right-4 w-8 h-8 border-b-[0.5px] border-r-[0.5px] border-[#c9a84c] scale-0 group-hover:scale-100 transition-transform duration-700 ease-out origin-bottom-right delay-100"
+                [class.scale-110]="activeProjectId() === project.id"
               ></div>
 
               <!-- Text -->
               <div
                 class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-100"
+                [class.translate-y-0]="activeProjectId() === project.id"
               >
-                <div class="font-josefin text-[9px] text-[#c9a84c] mb-2 opacity-0 group-hover:opacity-100  duration-500">
+                <div
+                  class="font-josefin text-[9px] text-[#c9a84c] mb-2 opacity-0 group-hover:opacity-100 duration-500"
+                  [class.opacity-100]="activeProjectId() === project.id"
+                >
                   {{ project.category }}
                 </div>
                 <h3 class="font-vibes font-[200] text-2xl text-[#e8dfc8]">{{ project.title }}</h3>
@@ -250,31 +274,38 @@
         <!-- Left: Info -->
         <div class="w-full lg:w-5/12">
           <h2 class="font-josefin text-sm text-[#c9a84c] mb-6 flex items-center gap-4">
-          <span class="w-12 h-[0.5px] bg-[#c9a84c]"></span> Contact
-        </h2>
-          <h2 class="font-vibes text-6xl text-[#c9a84c] mb-6">Begin with a Conversation</h2>
+            <span class="w-12 h-[0.5px] bg-[#c9a84c]"></span> Contact
+          </h2>
+          <h2 class="font-vibes text-6xl text-[#e8dfc8] mb-6">Begin with a Conversation</h2>
           <p class="font-jakarta font-[200] text-[#e8dfc8]/70 leading-relaxed mb-16">
-            Whether you're seeking a personal portrait, need a brand shoot or 
-            want a shoot with a loved one - each session begins the same way.  
+            Whether you're seeking a personal portrait, need a brand shoot or want a shoot with a
+            loved one - each session begins the same way.
           </p>
 
           <div class="space-y-10">
             <div>
               <h4 class="font-josefin text-[10px] text-[#c9a84c] mb-3">Email</h4>
-              <a href="mailto:karlastrydom03@gmali.com?subject=Session Booking: [NAME] [SURNAME]" class="font-jakarta font-[200] text-[#e8dfc8]/90">
-                karlastrydom03@gmali.com 
+              <a
+                href="mailto:karlastrydom03@gmali.com?subject=Session Booking: [NAME] [SURNAME]"
+                class="font-jakarta font-[200] text-[#e8dfc8]/90"
+              >
+                karlastrydom03@gmali.com
               </a>
             </div>
             <div>
               <h4 class="font-josefin text-[10px] text-[#c9a84c] mb-3">Phone</h4>
               <a href="tel:+27712825020" class="font-jakarta font-[200] text-[#e8dfc8]/90">
-                (+27) 71 282 5020 
+                (+27) 71 282 5020
               </a>
             </div>
             <div>
               <h4 class="font-josefin text-[10px] text-[#c9a84c] mb-3">Instagram</h4>
-              <a href="https://www.instagram.com/tsela_photography" target="_blank" class="font-jakarta font-[200] text-[#e8dfc8]/90">
-                @tsela_photography 
+              <a
+                href="https://www.instagram.com/tsela_photography"
+                target="_blank"
+                class="font-jakarta font-[200] text-[#e8dfc8]/90"
+              >
+                @tsela_photography
               </a>
             </div>
           </div>
@@ -385,7 +416,9 @@
     <div
       class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left"
     >
-      <div class="font-vibes text-2xl text-[#c9a84c]">Aura</div>
+      <div>
+        <img src="logo.svg" style="width: 70px; height: auto;">
+      </div>
       <div class="font-josefin text-[9px] text-[#e8dfc8]/50 tracking-widest">
         &copy; 2026 <a href="https://github.com/Arno19moller" target="_blank">Arno Möller</a>.
       </div>
