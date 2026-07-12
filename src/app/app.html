@@ -321,8 +321,7 @@
               >
                 <div class="font-vibes text-5xl text-[#c9a84c] mb-4">Thank You</div>
                 <p class="font-jakarta font-[200] text-[#e8dfc8]/80 max-w-sm">
-                  Your inquiry has been received. Our curation team will review your request and
-                  respond shortly.
+                  Your email has been sent and I will be in contact with you shortly!.
                 </p>
                 <button
                   (click)="resetForm()"
@@ -403,6 +402,12 @@
                     ></div>
                   }
                 </button>
+
+                @if (formStatus() === 'fail') {
+                  <div class="w-100 p-4 bg-red-500 rounded">
+                    <p>Email could not be sent, please try again</p>
+                  </div>
+                }
               </form>
             }
           </div>

@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, HostListener, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { EmailService } from './services/email.service';
 
 @Component({
   selector: 'app-root',
@@ -11,6 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class App {
   private fb = inject(FormBuilder);
+  private emailService = inject(EmailService);
 
   // State Signals
   isScrolled = signal<boolean>(false);
@@ -18,7 +20,7 @@ export class App {
   showCat = signal<boolean>(false);
   activeProjectId = signal<number | undefined>(undefined);
   isMobileMenuOpen = signal<boolean>(false);
-  formStatus = signal<'idle' | 'submitting' | 'success'>('idle');
+  formStatus = signal<'idle' | 'submitting' | 'success' | 'fail'>('idle');
 
   // Computed Classes for template styling
   navClasses = computed(() =>
@@ -160,10 +162,20 @@ export class App {
 
     this.formStatus.set('submitting');
 
-    setTimeout(() => {
-      this.formStatus.set('success');
-      this.contactForm.reset();
-    }, 2000);
+    const name = this.contactForm.controls['name'].value;
+    const email = this.contactForm.controls['email'].value;
+    const message = this.contactForm.controls['message'].value;
+    this.emailService.sendEmail(name, email, message).then((response) => {
+      if (response.success) {
+        this.formStatus.set('success');
+        this.contactForm.reset();
+        setTimeout(() => {
+          this.formStatus.set('idle');
+        }, 10000);
+      } else {
+        this.formStatus.set('fail');
+      }
+    });
   }
 
   resetForm() {

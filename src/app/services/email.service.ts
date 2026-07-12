@@ -1,5 +1,6 @@
-import { inject, Injectable } from '@angular/core';
-import { Functions, httpsCallable } from '@angular/fire/functions';
+import { Injectable } from '@angular/core';
+import { httpsCallable } from 'firebase/functions';
+import { functions } from '../firebase.config';
 
 interface EmailResponse {
   success: boolean;
@@ -16,8 +17,6 @@ interface EmailData {
   providedIn: 'root',
 })
 export class EmailService {
-  private fns = inject(Functions);
-
   constructor() {}
 
   async sendEmail(name: string, email: string, message: string): Promise<EmailResponse> {
@@ -27,7 +26,7 @@ export class EmailService {
       message: `<p>Name: ${name}</p><p>Email: ${email}</p><p>Message: ${message}</p>`,
     };
 
-    const callSendEmail = httpsCallable<EmailData, EmailResponse>(this.fns, 'sendContactEmail');
+    const callSendEmail = httpsCallable<EmailData, EmailResponse>(functions, 'sendContactEmail');
 
     try {
       const result = await callSendEmail(data);
