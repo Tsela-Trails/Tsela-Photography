@@ -60,7 +60,7 @@ export const sendContactEmail = functions.https.onCall(
       const emailParams = new EmailParams()
         .setFrom(sender)
         .setTo(recipients)
-        .setSubject('Tsela Phptpgraphy Eqnuiry')
+        .setSubject('Tsela Photography Enquiry')
         .setHtml(
           `
         <p><strong>You received a message from Tsela Photograhy:</strong></p>
